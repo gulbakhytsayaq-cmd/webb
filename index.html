@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flashcard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f2ec;
+        font-family: "Inter", sans-serif;
+        color: #2b1c10;
+      }
+
+      .first-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+      }
+      .logo img {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid #2b1c10;
+      }
+      .pill-btn {
+        padding: 8px 18px;
+        border-radius: 30px;
+        border: 2px solid #2b1c10;
+        background: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* LAYOUT */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto 40px;
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 24px;
+        padding: 0 40px;
+      }
+
+      .box {
+        background: #fff;
+        border: 2px solid #2b1c10;
+        border-radius: 20px;
+      }
+
+      .categories {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        border-bottom: 2px solid #2b1c10;
+      }
+      .two {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .pinkbox {
+        margin: 24px;
+        height: 380px;
+        background: linear-gradient(135deg, #ff8bdc, #ffb3ec);
+        border: 2px solid #2b1c10;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        text-align: center;
+      }
+
+      .tag {
+        position: absolute;
+        top: 20px;
+        background: #fff;
+        border: 2px solid #2b1c10;
+        border-radius: 30px;
+        padding: 6px 14px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .pinkbox h1 {
+        font-size: 34px;
+        margin: 12px 0 8px;
+      }
+      .pinkbox p {
+        opacity: 0.8;
+        margin: 0;
+      }
+
+      .progress-wrapper {
+        position: absolute;
+        bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .progress-bar {
+        width: 60px;
+        height: 10px;
+        border: 2px solid #2b1c10;
+        border-radius: 10px;
+        background: #fff;
+        overflow: hidden;
+      }
+      .progress-fill {
+        width: 0%;
+        height: 100%;
+        background: #2b1c10;
+      }
+
+      .butto {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        padding: 16px 0;
+        border-bottom: 2px solid #2b1c10;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 20px;
+        font-weight: 600;
+      }
+
+      .box-2 {
+        padding: 20px;
+      }
+      .stat-title {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 16px;
+      }
+      .stat-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 2px solid #2b1c10;
+        border-radius: 16px;
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+      .cube {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+      }
+      .blue {
+        background: #9bb6f0;
+      }
+      .green {
+        background: #4fd6c8;
+      }
+      .pink {
+        background: #f47ab5;
+      }
+      .purple {
+        background: #ff9fe6;
+      }
+      @media (max-width: 600px) {
+        .first-line {
+          flex-direction: column;
+          gap: 12px;
+          padding: 16px;
+        }
+
+        .container {
+          grid-template-columns: 1fr;
+          padding: 12px;
+        }
+
+        .box {
+          width: 100%;
+        }
+
+        .box-2 {
+          grid-column: 1 / -1;
+          margin-top: 20px;
+        }
+        .categories {
+          flex-direction: column;
+          align-items: stretch;
+          gap: 12px;
+        }
+
+        .two {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 10px;
+        }
+
+        .pinkbox {
+          margin: 16px;
+          height: auto;
+          padding: 20px;
+        }
+
+        .pinkbox h1 {
+          font-size: 24px;
+        }
+
+        .pinkbox p {
+          font-size: 16px;
+        }
+
+        .butto {
+          flex-direction: column;
+          gap: 10px;
+          padding: 16px;
+        }
+
+        .nav {
+          flex-direction: column;
+          gap: 10px;
+          text-align: center;
+        }
+
+        .stat-card {
+          flex-direction: row;
+          align-items: center;
+        }
+
+        .cube {
+          width: 56px;
+          height: 56px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="first-line">
+      <div class="logo">
+        <img src="Gmail Icon.jpeg" alt="logo" />
+        <span>Flashcard</span>
+      </div>
+      <button class="pill-btn">All Cards</button>
+    </div>
+
+    <div class="container">
+      <div class="box">
+        <div class="categories">
+          <div class="two">
+            <button class="pill-btn">All Categories</button>
+            <span>Hide Mastered</span>
+          </div>
+          <button class="pill-btn">Shuffle</button>
+        </div>
+
+        <div class="pinkbox">
+          <div class="tag">Web Development</div>
+          <h1>What does HTML stand for?</h1>
+          <p>Click to reveal answer</p>
+
+          <div class="progress-wrapper">
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <span>0/5</span>
+          </div>
+        </div>
+
+        <div class="butto">
+          <button class="pill-btn" style="background: #ffd45a">
+            I Know This
+          </button>
+          <button class="pill-btn">Reset Progress</button>
+        </div>
+
+        <div class="nav">
+          <span class="pill-btn">&lt; Previous</span>
+          <span>Card 1 of 40</span>
+          <span class="pill-btn">Next &gt;</span>
+        </div>
+      </div>
+
+      <div class="box box-2">
+        <div class="stat-title">Study Statistics</div>
+
+        <div class="stat-card">
+          <div>
+            <p>Total Cards</p>
+            <h2>40</h2>
+          </div>
+          <div class="cube blue"></div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <p>Mastered</p>
+            <h2>11</h2>
+          </div>
+          <div class="cube green"></div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <p>In Progress</p>
+            <h2>21</h2>
+          </div>
+          <div class="cube pink"></div>
+        </div>
+        <div class="stat-card">
+          <div>
+            <p>Not Started</p>
+            <h2>8</h2>
+          </div>
+          <div class="cube purple"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
